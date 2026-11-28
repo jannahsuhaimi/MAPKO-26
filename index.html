@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MAPKO'26 Photobooth</title>
+  <meta name="description" content="Photobooth Majlis Apresiasi Kokurikulum 2026 (MAPKO'26) SK Sahabat II, Lahad Datu">
+  <meta name="theme-color" content="#0a2463">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MAPKO'26">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Pakai warna yang dipilih sebelum ini secepat mungkin (elak kelip warna)
+    try { var w = localStorage.getItem('mapko-warna'); if (w === 'kuning' || w === 'biru') document.documentElement.dataset.theme = w; } catch (e) {}
+  </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-switch" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.6 9.2v2h-2M9.4 16.8v-2h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-retake" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<!-- ============ SKRIN 1: LAMAN UTAMA ============ -->
+<section id="screen-home" class="screen active" aria-labelledby="home-title">
+  <div class="home-wrap">
+    <header class="hero">
+      <img class="hero-logo" src="icons/logo.png" alt="Logo SK Sahabat II" width="96" height="113">
+      <div>
+        <p class="hero-school">SK Sahabat II, Lahad Datu</p>
+        <h1 id="home-title">MAPKO'26</h1>
+        <p class="hero-sub">Majlis Apresiasi Kokurikulum 2026</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2><span class="step">1</span> Pilih warna</h2>
+      <div class="colour-row" role="radiogroup" aria-label="Pilih warna">
+        <button type="button" class="colour-btn" data-colour="biru" role="radio" aria-checked="true">
+          <span class="swatch swatch-biru"></span> Biru
+        </button>
+        <button type="button" class="colour-btn" data-colour="kuning" role="radio" aria-checked="false">
+          <span class="swatch swatch-kuning"></span> Kuning
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">2</span> Pilih bingkai</h2>
+      <div class="frame-row">
+        <button type="button" class="frame-btn" data-orient="potret">
+          <span class="thumb thumb-potret"><img alt="" data-thumb="potret"></span>
+          <span class="frame-label">Potret</span>
+        </button>
+        <button type="button" class="frame-btn" data-orient="landskap">
+          <span class="thumb thumb-landskap"><img alt="" data-thumb="landskap"></span>
+          <span class="frame-label">Landskap</span>
+        </button>
+      </div>
+      <p class="hint">Tekan bingkai untuk mula bergambar.</p>
+    </div>
+
+    <button type="button" id="btn-install" class="btn btn-ghost" hidden>
+      <svg class="ic"><use href="#i-install"/></svg> Pasang Aplikasi
+    </button>
+    <div id="ios-install-tip" class="tip" hidden>
+      <strong>Pasang di iPhone:</strong> tekan butang Kongsi
+      <svg class="ic ic-inline"><use href="#i-share"/></svg>
+      di bawah skrin, kemudian pilih <b>“Add to Home Screen”</b> (Tambah ke Skrin Utama).
+    </div>
+    <p id="home-queue" class="queue-note" hidden></p>
+  </div>
+</section>
+
+<!-- ============ SKRIN 2: KAMERA ============ -->
+<section id="screen-camera" class="screen" aria-label="Kamera">
+  <div class="topbar">
+    <button type="button" class="icon-btn" id="btn-cam-back" aria-label="Kembali">
+      <svg class="ic"><use href="#i-back"/></svg>
+    </button>
+    <span class="topbar-title" id="cam-title">Bingkai</span>
+    <span class="topbar-space"></span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-inner" id="stage-inner">
+      <canvas id="preview" aria-label="Pratonton kamera bersama bingkai"></canvas>
+      <div id="countdown" class="countdown" aria-live="assertive"></div>
+      <div id="flash" class="flash"></div>
+      <div id="cam-msg" class="cam-msg" hidden></div>
+    </div>
+  </div>
+
+  <div class="zoom-row">
+    <span class="zoom-label" aria-hidden="true">−</span>
+    <input type="range" id="zoom" min="0" max="1000" step="1" value="400" aria-label="Zum">
+    <span class="zoom-label" aria-hidden="true">+</span>
+    <button type="button" id="btn-zoom-reset" class="chip">Penuh</button>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="ctrl-btn" id="btn-gallery">
+      <svg class="ic"><use href="#i-gallery"/></svg><span>Galeri</span>
+    </button>
+    <button type="button" class="shutter" id="btn-shutter" aria-label="Ambil gambar"><span></span></button>
+    <button type="button" class="ctrl-btn" id="btn-switch">
+      <svg class="ic"><use href="#i-switch"/></svg><span>Tukar</span>
+    </button>
+  </div>
+  <button type="button" id="btn-back-live" class="chip chip-float" aria-label="Kembali ke kamera" hidden>
+    <svg class="ic ic-inline"><use href="#i-camera"/></svg> Kamera
+  </button>
+  <input type="file" id="file-input" accept="image/*" hidden>
+</section>
+
+<!-- ============ SKRIN 3: KEPUTUSAN ============ -->
+<section id="screen-result" class="screen" aria-label="Foto anda">
+  <div class="topbar">
+    <button type="button" class="icon-btn" id="btn-res-home" aria-label="Laman utama">
+      <svg class="ic"><use href="#i-home"/></svg>
+    </button>
+    <span class="topbar-title">Foto anda</span>
+    <span class="topbar-space"></span>
+  </div>
+  <div class="result-stage">
+    <img id="result-img" alt="Foto anda bersama bingkai MAPKO'26">
+  </div>
+  <div class="result-panel">
+    <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+    <div class="result-actions">
+      <button type="button" id="btn-save" class="btn btn-primary">
+        <svg class="ic"><use href="#i-download"/></svg><span id="btn-save-label">Muat Turun</span>
+      </button>
+      <button type="button" id="btn-retake" class="btn btn-ghost">
+        <svg class="ic"><use href="#i-retake"/></svg><span>Ambil Semula</span>
+      </button>
+    </div>
+    <p id="ios-save-tip" class="tip small" hidden>
+      Tekan <b>Simpan ke Foto</b>, kemudian pilih <b>“Save Image”</b> (Simpan Imej).
+      Foto akan masuk ke aplikasi <b>Foto</b>.
+    </p>
+    <p id="save-msg" class="tip small" hidden></p>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
