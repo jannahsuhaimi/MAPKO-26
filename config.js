@@ -9,5 +9,5 @@
    dihantar ke Google Drive.
    ===================================================================== */
 window.MAPKO_CONFIG = {
-  UPLOAD_URL: 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbxyNRYiM16oVOT6E9zq1rdxOtr7S--Dg_SF5ngIwLkEqS8b2bGRUDEFPXyOpGusWp5K/exec'
+  UPLOAD_URL: 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbx9r3Wfucms9GAOppGpmQGsR9OM1TxrkCjcHQSdGOKiz0uGxW2RH6fpJUBxBQ5iwHlR/exec'
 };
